@@ -99,6 +99,26 @@ return {
                         vim.lsp.buf.code_action,
                         "[C]ode [A]ction"
                     )
+                    map(
+                        "gr",
+                        require("telescope.builtin").lsp_references,
+                        "[G]oto [R]eferences"
+                    )
+                    map(
+                        "<leader>ds",
+                        require("telescope.builtin").lsp_document_symbols,
+                        "[D]ocument [S]ymbols"
+                    )
+                    map(
+                        "<leader>ws",
+                        require("telescope.builtin").lsp_dynamic_workspace_symbols,
+                        "[W]orkspace [S]ymbols"
+                    )
+                    map(
+                        "<leader>D",
+                        require("telescope.builtin").lsp_type_definitions,
+                        "Type [D]efinition"
+                    )
 
                     local client = vim.lsp.get_client_by_id(ev.data.client_id)
 
